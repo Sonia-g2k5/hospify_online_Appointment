@@ -1,0 +1,14 @@
+{
+  "name": "hospify-appointments",
+  "version": "1.0.0",
+  "description": "Hospify patient online appointment booking",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "nodemailer": "^10.6.4"
+  }
+}

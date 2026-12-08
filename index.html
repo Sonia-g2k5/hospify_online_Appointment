@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book an Appointment | Hospify Health Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#" data-nonav>
+        <span class="brand-icon">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>
+        </span>
+        <span class="brand-text"><strong>Hospify</strong><small>HEALTH INTELLIGENCE</small></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#" class="active" data-nonav>Home</a>
+        <a href="#form-card">Book Appointment</a>
+        <a href="#">Home Nursing</a>
+        <a href="#">View Ambulance</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="chip">✦ Online Appointment Booking</span>
+        <h1>Book your doctor appointment in minutes.</h1>
+        <p>Fill in your details, pick an available slot, and get an instant confirmation.</p>
+      </div>
+    </section>
+
+    <section class="container layout">
+
+      <!-- ============ FORM ============ -->
+      <div id="form-card" class="card">
+        <form id="appointment-form" novalidate>
+
+          <h2 class="section-title"><span class="step">1</span> Patient details</h2>
+          <div class="grid-2">
+            <div class="field">
+              <label for="name">Full name *</label>
+              <input id="name" name="name" type="text" placeholder="e.g. Ananya Krishnan" autocomplete="name" />
+              <span class="error"></span>
+            </div>
+            <div class="field">
+              <label for="age">Age *</label>
+              <input id="age" name="age" type="number" min="0" max="120" placeholder="e.g. 28" />
+              <span class="error"></span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Gender *</label>
+              <div class="chips" id="gender-group">
+                <label class="chip-radio"><input type="radio" name="gender" value="Male" /><span>Male</span></label>
+                <label class="chip-radio"><input type="radio" name="gender" value="Female" /><span>Female</span></label>
+                <label class="chip-radio"><input type="radio" name="gender" value="Other" /><span>Other</span></label>
+              </div>
+              <span class="error"></span>
+            </div>
+            <div class="field">
+              <label for="bloodGroup">Blood group *</label>
+              <select id="bloodGroup" name="bloodGroup">
+                <option value="">Select blood group</option>
+                <option>A+</option><option>A-</option>
+                <option>B+</option><option>B-</option>
+                <option>AB+</option><option>AB-</option>
+                <option>O+</option><option>O-</option>
+                <option>Unknown</option>
+              </select>
+              <span class="error"></span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="mobile">Mobile number *</label>
+              <input id="mobile" name="mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel" />
+              <span class="error"></span>
+            </div>
+            <div class="field">
+              <label for="email">Email address *</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" />
+              <span class="hint">Your confirmation will be sent here.</span>
+              <span class="error"></span>
+            </div>
+          </div>
+
+          <h2 class="section-title"><span class="step">2</span> Medical details</h2>
+          <div class="grid-2">
+            <div class="field">
+              <label for="disease">Disease / reason for visit *</label>
+              <input id="disease" name="disease" type="text" list="disease-list" placeholder="e.g. Fever, Chest pain, Diabetes" />
+              <datalist id="disease-list">
+                <option value="Fever"></option>
+                <option value="Cold / Cough"></option>
+                <option value="Headache / Migraine"></option>
+                <option value="Chest pain"></option>
+                <option value="Diabetes"></option>
+                <option value="High blood pressure"></option>
+                <option value="Joint / Back pain"></option>
+                <option value="Skin allergy / rash"></option>
+                <option value="Stomach pain"></option>
+                <option value="General check-up"></option>
+              </datalist>
+              <span class="error"></span>
+            </div>
+            <div class="field">
+              <label>Visit type *</label>
+              <div class="chips" id="visit-group">
+                <label class="chip-radio"><input type="radio" name="visitType" value="First visit" checked /><span>First visit</span></label>
+                <label class="chip-radio"><input type="radio" name="visitType" value="Follow-up" /><span>Follow-up</span></label>
+              </div>
+              <span class="error"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="symptoms">Symptoms / additional details</label>
+            <textarea id="symptoms" name="symptoms" rows="3" maxlength="500" placeholder="Describe your symptoms and how long you have had them"></textarea>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="allergies">Known allergies</label>
+              <input id="allergies" name="allergies" type="text" placeholder="e.g. Penicillin, peanuts (or None)" />
+            </div>
+            <div class="field">
+              <label for="conditions">Existing conditions / current medicines</label>
+              <input id="conditions" name="conditions" type="text" placeholder="e.g. Asthma, BP tablets (or None)" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="emergencyName">Emergency contact name</label>
+              <input id="emergencyName" name="emergencyName" type="text" placeholder="Family member / guardian" />
+            </div>
+            <div class="field">
+              <label for="emergencyPhone">Emergency contact number</label>
+              <input id="emergencyPhone" name="emergencyPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" />
+              <span class="error"></span>
+            </div>
+          </div>
+
+          <h2 class="section-title"><span class="step">3</span> Choose doctor &amp; time</h2>
+          <div class="grid-3">
+            <div class="field">
+              <label for="department">Department *</label>
+              <select id="department" name="department"><option value="">Select department</option></select>
+            </div>
+            <div class="field">
+              <label for="doctorId">Doctor *</label>
+              <select id="doctorId" name="doctorId" disabled><option value="">Select doctor</option></select>
+              <span class="error"></span>
+            </div>
+            <div class="field">
+              <label for="date">Date *</label>
+              <input id="date" name="date" type="date" />
+              <span class="error"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="slots-head">
+              <label>Available time slots *</label>
+              <div class="legend">
+                <span><i class="dot dot-free"></i>Available</span>
+                <span><i class="dot dot-booked"></i>Booked</span>
+                <span><i class="dot dot-selected"></i>Selected</span>
+              </div>
+            </div>
+            <div id="slots" class="slots" aria-live="polite">
+              <p class="slots-placeholder">Select a department, doctor and date to see available slots.</p>
+            </div>
+            <span class="error" id="time-error"></span>
+          </div>
+
+          <label class="consent">
+            <input type="checkbox" id="consent" />
+            <span>I confirm the details above are correct and agree to be contacted about this appointment.</span>
+          </label>
+          <span class="error" id="consent-error"></span>
+
+          <div id="form-alert" class="alert" hidden></div>
+
+          <button type="submit" id="submit-btn" class="btn btn-primary btn-lg">Book Appointment</button>
+        </form>
+      </div>
+
+      <!-- ============ SIDE SUMMARY ============ -->
+      <aside class="side">
+        <div class="card summary">
+          <h3>Your appointment</h3>
+          <dl>
+            <dt>Department</dt><dd id="sum-dept">—</dd>
+            <dt>Doctor</dt><dd id="sum-doctor">—</dd>
+            <dt>Date</dt><dd id="sum-date">—</dd>
+            <dt>Time</dt><dd id="sum-time">—</dd>
+          </dl>
+        </div>
+        <div class="card tips">
+          <h3>Before you visit</h3>
+          <ul>
+            <li>Arrive 15 minutes early.</li>
+            <li>Carry a photo ID and previous reports.</li>
+            <li>Outpatient hours: Mon–Sat, 9 AM–1 PM and 2 PM–5 PM.</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ============ CONFIRMATION POP-UP ============ -->
+    <div id="confirmation" class="modal-overlay" hidden>
+      <div class="card modal-card confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+        <button class="modal-close" id="close-btn" type="button" aria-label="Close">&times;</button>
+
+        <div class="tick">
+          <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        </div>
+        <h2 id="confirm-title">Appointment confirmed!</h2>
+        <p id="confirm-message" class="muted"></p>
+        <div id="confirm-email" class="email-note" hidden></div>
+
+        <dl class="confirm-details">
+          <dt>Booking ID</dt><dd id="c-id"></dd>
+          <dt>Token number</dt><dd id="c-token"></dd>
+          <dt>Patient</dt><dd id="c-name"></dd>
+          <dt>Department</dt><dd id="c-dept"></dd>
+          <dt>Doctor</dt><dd id="c-doctor"></dd>
+          <dt>Date</dt><dd id="c-date"></dd>
+          <dt>Time</dt><dd id="c-time"></dd>
+          <dt>Reason</dt><dd id="c-disease"></dd>
+        </dl>
+
+        <div class="confirm-actions">
+          <button class="btn btn-outline" id="download-btn" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>
+            Download
+          </button>
+          <button class="btn btn-primary" id="new-btn" type="button">Book another appointment</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© Hospify Health Intelligence · Intelligent healthcare management for modern hospitals.</div>
+  </footer>
+
+  <!-- PDF library for the Download button (falls back to a .txt file if it cannot load) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
